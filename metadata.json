@@ -1,0 +1,8 @@
+{
+  "name": "Remix Spa Nutri Leonira Bittar",
+  "description": "Redesign premium do site institucional Spa Nutri Leonira Bittar. Foco em bem-estar, saúde nutricional e alívio de dores musculares.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
