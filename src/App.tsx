@@ -11,6 +11,7 @@ import Agendar from "./pages/Agendar";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import PreAtendimentoFunil from "./components/PreAtendimentoFunil";
+import { ShiftProvider } from "./context/ShiftContext";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -23,25 +24,28 @@ function ScrollToTop() {
 export default function App() {
   return (
     <HelmetProvider>
-      <Router>
-        <ScrollToTop />
-        <div className="flex flex-col min-h-screen">
-          <Navbar />
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/sobre" element={<About />} />
-              <Route path="/modalidades" element={<Modalidades />} />
-              <Route path="/planos" element={<Planos />} />
-              <Route path="/agendar" element={<Agendar />} />
-              <Route path="/privacidade" element={<Privacy />} />
-              <Route path="/termos" element={<Terms />} />
-            </Routes>
-          </main>
-          <Footer />
-          <PreAtendimentoFunil />
-        </div>
-      </Router>
+      <ShiftProvider>
+        <Router>
+          <ScrollToTop />
+          <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-grow">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/sobre" element={<About />} />
+                <Route path="/modalidades" element={<Modalidades />} />
+                <Route path="/planos" element={<Planos />} />
+                <Route path="/agendar" element={<Agendar />} />
+                <Route path="/privacidade" element={<Privacy />} />
+                <Route path="/termos" element={<Terms />} />
+                <Route path="*" element={<Home />} />
+              </Routes>
+            </main>
+            <Footer />
+            <PreAtendimentoFunil />
+          </div>
+        </Router>
+      </ShiftProvider>
     </HelmetProvider>
   );
 }

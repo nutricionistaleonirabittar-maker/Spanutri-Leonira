@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import SEO from "../components/SEO";
-import { ArrowRight, CheckCircle2, ChevronDown, Play, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] md:h-[80vh] flex items-start md:items-center pt-32 pb-20 md:py-12 overflow-hidden">
+      <section className="relative min-h-[85vh] md:h-[80vh] flex items-start pt-24 sm:pt-28 md:pt-28 pb-20 overflow-hidden">
         {/* Background Image - Sharp and Clear */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -43,17 +43,17 @@ export default function Home() {
             className="w-full h-full object-cover object-center"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/70 md:bg-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/65 md:from-black/45 md:via-black/10 md:to-black/35" />
         </div>
 
         <div className="container mx-auto px-6 relative z-10 text-white text-center md:text-left">
-          <div className="max-w-4xl w-full mx-auto md:mx-0">
+          <div className="max-w-3xl lg:max-w-4xl w-full mx-auto md:mx-0">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif leading-[1.1] text-balance drop-shadow-md">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] text-balance drop-shadow-md">
                 O equilíbrio perfeito entre <span className="italic">saúde e relaxamento.</span>
               </h1>
             </motion.div>
@@ -160,7 +160,7 @@ export default function Home() {
               <motion.div 
                 key={idx}
                 whileHover={{ y: -10 }}
-                className="group relative h-[450px] rounded-[32px] overflow-hidden shadow-lg cursor-pointer"
+                className="group relative h-[450px] rounded-[32px] overflow-hidden shadow-lg"
               >
                 <img 
                   src={service.img} 
@@ -168,19 +168,26 @@ export default function Home() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 w-full p-8 text-white">
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-brand-secondary mb-2 block">
-                    {service.tag}
-                  </span>
-                  <h3 className="text-2xl mb-3">{service.title}</h3>
-                  <p className="text-sm text-white/70 line-clamp-2 mb-6 group-hover:opacity-100 opacity-0 transition-opacity">
-                    {service.desc}
-                  </p>
-                  <Link to="/modalidades" className="text-white text-sm font-semibold flex items-center gap-2">
-                    Ver detalhes
-                    <ArrowRight size={14} />
-                  </Link>
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-ink/80 via-brand-ink/10 to-brand-ink/85" />
+                <div className="absolute inset-0 p-7 sm:p-8 flex flex-col justify-between text-white">
+                  <div>
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-brand-secondary mb-2 block">
+                      {service.tag}
+                    </span>
+                    <h3 className="text-2xl leading-snug mb-2">{service.title}</h3>
+                    <p className="text-sm text-white/80 line-clamp-2 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                      {service.desc}
+                    </p>
+                  </div>
+                  <div className="pt-4">
+                    <Link
+                      to="/modalidades"
+                      className="inline-flex items-center gap-2 text-white text-sm font-semibold hover:text-brand-secondary transition-colors"
+                    >
+                      Ver detalhes
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             ))}

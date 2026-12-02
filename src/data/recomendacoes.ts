@@ -4,38 +4,17 @@ import {
   Modality,
   ModalityCardGroup,
 } from "./modalidades";
+import {
+  PillarId,
+  DetailId,
+  OutcomeId,
+  REGRAS_INDICACAO,
+  FALLBACK_INDICACAO_BY_PILLAR,
+  OUTCOME_PRIORITY_BOOST,
+  resolveTechniqueModality,
+} from "./indicacoesFunil";
 
-export type PillarId = "alivio" | "tensao" | "dor" | "saude";
-
-export type DetailId =
-  // ALÍVIO
-  | "relaxar-desacelerar"
-  | "recuperar-energia"
-  | "autocuidado-bem-estar"
-  | "equilibrio-energetico"
-  // TENSÃO
-  | "rigidez-pescoco-ombros"
-  | "sobrecarga-mental"
-  | "tensao-mandibula-bruxismo"
-  | "tensao-generalizada"
-  // DOR
-  | "dores-costas-lombar"
-  | "dores-musculares-nos"
-  | "recuperacao-esforco-treino"
-  | "desconforto-pernas-pes"
-  // SAÚDE
-  | "acompanhamento-nutricional"
-  | "peso-retencao-inchaco"
-  | "circulacao-sanguinea-linfatica"
-  | "cuidados-gestacao-pos-op";
-
-export type OutcomeId =
-  | "mais-relaxamento"
-  | "menos-tensao"
-  | "corpo-mais-leve"
-  | "mais-energia"
-  | "sensacao-recuperacao"
-  | "bem-estar-equilibrio";
+export type { PillarId, DetailId, OutcomeId };
 
 export interface FunnelOption<T extends string> {
   id: T;
@@ -316,6 +295,21 @@ const MODALITY_PROFILES: ModalityProfile[] = [
     outcomes: { "bem-estar-equilibrio": 4, "menos-tensao": 3, "mais-energia": 3 },
     baseReason:
       "promove reequilíbrio rápido e sensação de leveza através dos pontos reflexos das mãos.",
+  },
+  {
+    id: "reflexologia-podal-e-quirodal",
+    family: "reflexologia",
+    description:
+      "Estimulação integrada de pontos reflexos nos pés e nas mãos para aliviar tensões, equilibrar órgãos e renovar a energia.",
+    pillars: { saude: 5, alivio: 4, tensao: 3 },
+    details: {
+      "equilibrio-energetico": 5,
+      "desconforto-pernas-pes": 5,
+      "recuperar-energia": 4,
+    },
+    outcomes: { "bem-estar-equilibrio": 5, "corpo-mais-leve": 4, "mais-energia": 4 },
+    baseReason:
+      "combina os estímulos reflexos dos pés e das mãos para restaurar o equilíbrio global do organismo.",
   },
   {
     id: "escalda-pes",
@@ -991,218 +985,6 @@ const COMPLEMENTARY_POOL: ComplementaryCandidate[] = [
   },
 ];
 
-const FLAGSHIP_PRIORITY_IDS = new Set<string>([
-  "massagem-relaxante",
-  "massagem-anti-stress",
-  "massagem-terapeutica",
-  "shiatsu",
-  "ventosaterapia",
-  "drenagem-linfatica-corporal",
-  "reflexologia-podal",
-  "liberacao-miofascial",
-]);
-
-interface CategoryPoolConfig {
-  label: string;
-  modalityIds: string[];
-}
-
-const CATEGORY_POOL_BY_DETAIL: Record<DetailId, CategoryPoolConfig> = {
-  // STRESS (alivio)
-  "relaxar-desacelerar": {
-    label: "Relaxamento e Desaceleração",
-    modalityIds: [
-      "massagem-relaxante",
-      "massagem-anti-stress",
-      "pedras-quentes",
-      "massagem-aromatica",
-      "candle-massage",
-    ],
-  },
-  "recuperar-energia": {
-    label: "Vitalidade e Energia",
-    modalityIds: [
-      "reflexologia-podal",
-      "shiatsu",
-      "thai-massagem",
-      "massagem-ayurvedica",
-    ],
-  },
-  "autocuidado-bem-estar": {
-    label: "Autocuidado e Bem-estar",
-    modalityIds: [
-      "massagem-relaxante",
-      "massagem-com-pindas-aromaticas",
-      "candle-massage",
-      "massagem-aromatica",
-      "escalda-pes",
-    ],
-  },
-  "equilibrio-energetico": {
-    label: "Equilíbrio Integral e Energético",
-    modalityIds: [
-      "shiatsu",
-      "massagem-holistica",
-      "reiki",
-      "alinhamento-de-chakras",
-    ],
-  },
-
-  // TENSÃO MUSCULAR (tensao)
-  "rigidez-pescoco-ombros": {
-    label: "Pescoço, Ombros e Rigidez",
-    modalityIds: [
-      "shiatsu",
-      "massagem-terapeutica",
-      "massagem-anti-stress",
-      "liberacao-miofascial",
-      "ventosaterapia",
-    ],
-  },
-  "sobrecarga-mental": {
-    label: "Alívio de Estresse e Sobrecarga",
-    modalityIds: [
-      "massagem-anti-stress",
-      "massagem-relaxante",
-      "acupressao-cranial",
-      "massagem-aromatica",
-    ],
-  },
-  "tensao-mandibula-bruxismo": {
-    label: "Mandíbula, Face e Bruxismo",
-    modalityIds: [
-      "massagem-para-bruxismo",
-      "acupressao-cranial",
-      "massagem-facial",
-      "drenagem-linfatica-facial",
-    ],
-  },
-  "tensao-generalizada": {
-    label: "Tensão Muscular Generalizada",
-    modalityIds: [
-      "massagem-anti-stress",
-      "massagem-terapeutica",
-      "massagem-com-pedras-quentes",
-      "shiatsu",
-    ],
-  },
-
-  // ALÍVIO DE DORES (dor)
-  "dores-costas-lombar": {
-    label: "Dores nas Costas e Lombar",
-    modalityIds: [
-      "massagem-terapeutica",
-      "ventosaterapia",
-      "liberacao-miofascial",
-      "shiatsu",
-      "massagem-com-ventosa",
-    ],
-  },
-  "dores-musculares-nos": {
-    label: "Dores Musculares e Nódulos",
-    modalityIds: [
-      "liberacao-miofascial",
-      "massagem-terapeutica",
-      "ventosaterapia",
-      "massagem-com-ventosa",
-    ],
-  },
-  "recuperacao-esforco-treino": {
-    label: "Recuperação Muscular",
-    modalityIds: [
-      "liberacao-miofascial",
-      "massagem-desportiva",
-      "ventosaterapia",
-      "massagem-terapeutica",
-    ],
-  },
-  "desconforto-pernas-pes": {
-    label: "Alívio para Pernas e Pés",
-    modalityIds: [
-      "reflexologia-podal",
-      "drenagem-linfatica-corporal",
-      "escalda-pes",
-      "massagem-terapeutica",
-    ],
-  },
-
-  // SAÚDE E VITALIDADE (saude)
-  "acompanhamento-nutricional": {
-    label: "Nutrição e Cuidado Integrativo",
-    modalityIds: [
-      "atendimento-nutricional",
-      "drenagem-linfatica-corporal",
-      "auriculoterapia",
-      "reflexologia-podal",
-    ],
-  },
-  "peso-retencao-inchaco": {
-    label: "Drenagem e Redução de Inchaço",
-    modalityIds: [
-      "drenagem-linfatica-corporal",
-      "drenagem-linfatica-completa",
-      "drenagem-linfatica-com-bandagem",
-      "bambuterapia",
-    ],
-  },
-  "circulacao-sanguinea-linfatica": {
-    label: "Circulação e Sistema Linfático",
-    modalityIds: [
-      "drenagem-linfatica-corporal",
-      "reflexologia-podal",
-      "ventosaterapia",
-      "massagem-modeladora",
-    ],
-  },
-  "cuidados-gestacao-pos-op": {
-    label: "Gestação e Pós-Operatório",
-    modalityIds: [
-      "drenagem-linfatica-corporal",
-      "massagem-gestacional",
-      "drenagem-linfatica-com-bandagem",
-      "bandagem-pos-operatorio",
-    ],
-  },
-};
-
-const FALLBACK_POOL_BY_PILLAR: Record<PillarId, CategoryPoolConfig> = {
-  alivio: {
-    label: "Relaxamento e Bem-estar",
-    modalityIds: [
-      "massagem-relaxante",
-      "massagem-anti-stress",
-      "pedras-quentes",
-      "massagem-aromatica",
-    ],
-  },
-  tensao: {
-    label: "Alívio de Tensão Muscular",
-    modalityIds: [
-      "massagem-anti-stress",
-      "shiatsu",
-      "massagem-terapeutica",
-      "liberacao-miofascial",
-    ],
-  },
-  dor: {
-    label: "Alívio de Dores",
-    modalityIds: [
-      "massagem-terapeutica",
-      "liberacao-miofascial",
-      "ventosaterapia",
-      "shiatsu",
-    ],
-  },
-  saude: {
-    label: "Saúde e Vitalidade",
-    modalityIds: [
-      "drenagem-linfatica-corporal",
-      "reflexologia-podal",
-      "atendimento-nutricional",
-    ],
-  },
-};
-
 const PROFILE_BY_ID: Record<string, ModalityProfile> = Object.fromEntries(
   MODALITY_PROFILES.map((profile) => [profile.id, profile])
 );
@@ -1256,82 +1038,60 @@ export function recommendSessionPlan(
   detail: DetailId | null,
   outcome: OutcomeId | null
 ): SessionRecommendationPlan {
-  const poolConfig = detail
-    ? CATEGORY_POOL_BY_DETAIL[detail]
+  const journeyRule = detail
+    ? REGRAS_INDICACAO[detail]
     : pillar
-    ? FALLBACK_POOL_BY_PILLAR[pillar]
-    : FALLBACK_POOL_BY_PILLAR.alivio;
+    ? FALLBACK_INDICACAO_BY_PILLAR[pillar]
+    : FALLBACK_INDICACAO_BY_PILLAR.alivio;
 
-  const scoredCategoryProfiles = poolConfig.modalityIds
-    .map((id, orderIdx) => {
-      const profile = PROFILE_BY_ID[id];
-      if (!profile) return null;
+  const resolvedItems = journeyRule.techniques
+    .map((techniqueName, orderIdx) => {
+      const modality = resolveTechniqueModality(techniqueName);
+      if (!modality) return null;
 
-      let score = 0;
+      const profile =
+        PROFILE_BY_ID[modality.id] ?? PROFILE_BY_ID["massagem-terapeutica"];
+      const outcomeBoost = outcome
+        ? OUTCOME_PRIORITY_BOOST[outcome]?.[modality.id] ?? 0
+        : 0;
+      const priorityScore = 100 - orderIdx * 2 + outcomeBoost * 1.5;
 
-      if (pillar) {
-        score += (profile.pillars[pillar] ?? 0) * 2.5;
-      }
-
-      if (detail) {
-        score += (profile.details[detail] ?? 0) * 4;
-      }
-
-      if (outcome) {
-        score += (profile.outcomes[outcome] ?? 0) * 3.5;
-      }
-
-      // Prioridade comercial e algorítmica para modalidades principais da clínica na 1ª entrega
-      if (FLAGSHIP_PRIORITY_IDS.has(profile.id)) {
-        score += 24;
-      }
-
-      // Casos clínicos específicos em que a técnica exata é a primeira indicação natural
-      if (
-        detail === "acompanhamento-nutricional" &&
-        profile.id === "atendimento-nutricional"
-      ) {
-        score += 500;
-      }
-      if (
-        detail === "tensao-mandibula-bruxismo" &&
-        profile.id === "massagem-para-bruxismo"
-      ) {
-        score += 100;
-      }
-      if (
-        detail === "cuidados-gestacao-pos-op" &&
-        profile.id === "massagem-gestacional"
-      ) {
-        score += 24;
-      }
-
-      // Tie-breaker preserves curated order inside the category
-      score -= orderIdx * 0.1;
-
-      return { profile, score };
-    })
-    .filter((item): item is { profile: ModalityProfile; score: number } =>
-      Boolean(item)
-    );
-
-  scoredCategoryProfiles.sort((a, b) => b.score - a.score);
-
-  const recommendations: RecommendedModality[] = scoredCategoryProfiles.map(
-    ({ profile }) => {
-      const modality =
-        MODALIDADES_POR_ID[profile.id] ??
-        MODALIDADES_POR_ID["massagem-terapeutica"];
       return {
         modality,
-        description: profile.description,
-        reason: buildDynamicReason(profile, pillar, detail, outcome),
+        profile,
+        priorityScore,
+        orderIdx,
       };
+    })
+    .filter(
+      (
+        item
+      ): item is {
+        modality: Modality;
+        profile: ModalityProfile;
+        priorityScore: number;
+        orderIdx: number;
+      } => Boolean(item)
+    );
+
+  // Preserva estritamente os itens da lista da jornada, ajustando a prioridade conforme Etapa 3
+  resolvedItems.sort((a, b) => {
+    if (b.priorityScore !== a.priorityScore) {
+      return b.priorityScore - a.priorityScore;
     }
+    return a.orderIdx - b.orderIdx;
+  });
+
+  const recommendations: RecommendedModality[] = resolvedItems.map(
+    ({ modality, profile }) => ({
+      modality,
+      description: profile.description,
+      reason: buildDynamicReason(profile, pillar, detail, outcome),
+    })
   );
 
   const primaryProfile =
-    scoredCategoryProfiles[0]?.profile ?? PROFILE_BY_ID["massagem-terapeutica"];
+    resolvedItems[0]?.profile ?? PROFILE_BY_ID["massagem-terapeutica"];
   const primary = recommendations[0] ?? {
     modality: MODALIDADES_POR_ID["massagem-terapeutica"],
     description: primaryProfile.description,
@@ -1381,7 +1141,7 @@ export function recommendSessionPlan(
     });
 
   return {
-    categoryLabel: poolConfig.label,
+    categoryLabel: journeyRule.label,
     primary,
     recommendations,
     complementaries,

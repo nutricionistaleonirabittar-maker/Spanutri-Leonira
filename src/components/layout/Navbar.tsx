@@ -76,11 +76,13 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-brand-primary"
+          type="button"
+          className="md:hidden w-11 h-11 rounded-xl bg-white/85 hover:bg-white active:scale-95 text-brand-primary hover:text-brand-secondary border border-brand-primary/15 shadow-sm flex items-center justify-center transition-all duration-200 cursor-pointer"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isOpen}
         >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 

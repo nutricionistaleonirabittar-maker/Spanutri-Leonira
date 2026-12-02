@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import SEO from "../components/SEO";
 import { ArrowRight } from "lucide-react";
 

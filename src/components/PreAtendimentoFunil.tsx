@@ -29,6 +29,7 @@ import {
   parsePriceValue,
   formatCurrencyBRL,
 } from "../data/recomendacoes";
+import { useShift } from "../context/ShiftContext";
 
 type FunnelScreen =
   | "step1"
@@ -120,7 +121,10 @@ export default function PreAtendimentoFunil() {
   // Results state: 1 primary (rotatable inside same category) + 1 optional additional modality
   const [recommendationIndex, setRecommendationIndex] = useState<number>(0);
   const [primaryPriceIdx, setPrimaryPriceIdx] = useState<number | null>(null);
-  const [primaryShift, setPrimaryShift] = useState<ShiftOption | null>(null);
+  const {
+    selectedShiftOption: primaryShift,
+    selectShiftOption: setPrimaryShift,
+  } = useShift();
   const [showPrimaryShiftWarning, setShowPrimaryShiftWarning] = useState(false);
 
   const [showGroupsList, setShowGroupsList] = useState(false);
@@ -231,7 +235,6 @@ export default function PreAtendimentoFunil() {
     setStepWarning(null);
     setRecommendationIndex(0);
     setPrimaryPriceIdx(null);
-    setPrimaryShift(null);
     setShowPrimaryShiftWarning(false);
     setShowGroupsList(false);
     setExpandedGroupTitle(null);
@@ -289,7 +292,6 @@ export default function PreAtendimentoFunil() {
   const handleGoToResults = () => {
     setRecommendationIndex(0);
     setPrimaryPriceIdx(null);
-    setPrimaryShift(null);
     setShowPrimaryShiftWarning(false);
     setShowGroupsList(false);
     setExpandedGroupTitle(null);
@@ -303,7 +305,6 @@ export default function PreAtendimentoFunil() {
     setSelectedOutcome(null);
     setRecommendationIndex(0);
     setPrimaryPriceIdx(null);
-    setPrimaryShift(null);
     setShowPrimaryShiftWarning(false);
     setShowGroupsList(false);
     setExpandedGroupTitle(null);
@@ -427,6 +428,7 @@ export default function PreAtendimentoFunil() {
     if (!canProceedToCheckout) {
       if (!primaryShift) {
         setShowPrimaryShiftWarning(true);
+        smoothScrollSectionTopToView(primaryShiftSectionRef.current);
       }
       return;
     }
@@ -1041,7 +1043,7 @@ export default function PreAtendimentoFunil() {
                           <div
                             className={`space-y-2.5 rounded-2xl transition-all ${
                               showPrimaryShiftWarning
-                                ? "p-2.5 -m-2.5 bg-[#C8A581]/15 ring-1 ring-[#C8A581]"
+                                ? "p-2.5 bg-[#C8A581]/15 ring-1 ring-[#C8A581]"
                                 : ""
                             }`}
                           >
@@ -1087,7 +1089,7 @@ export default function PreAtendimentoFunil() {
                           </div>
                           {showPrimaryShiftWarning && (
                             <p className="text-xs text-[#9c6b43] font-bold mt-2.5">
-                              Escolha o turno preferido da sessão principal.
+                              Escolha um turno (Manhã, Tarde ou Noite) para confirmar.
                             </p>
                           )}
                         </div>
@@ -1373,9 +1375,13 @@ export default function PreAtendimentoFunil() {
 
                       <button
                         type="button"
-                        disabled={!canProceedToCheckout}
+                        disabled={!chosenPrimaryPrice || !isAddedComplete}
                         onClick={handleProceedToCheckout}
-                        className="inline-flex items-center justify-center gap-2 bg-[#7c8e74] hover:bg-[#6a7b63] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#7c8e74] text-white px-6 py-3 md:px-7 md:py-3.5 rounded-full font-bold text-sm md:text-base transition-all shadow-md cursor-pointer"
+                        className={`inline-flex items-center justify-center gap-2 bg-[#7c8e74] hover:bg-[#6a7b63] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#7c8e74] text-white px-6 py-3 md:px-7 md:py-3.5 rounded-full font-bold text-sm md:text-base transition-all shadow-md cursor-pointer ${
+                          chosenPrimaryPrice && isAddedComplete && !primaryShift
+                            ? "opacity-75"
+                            : ""
+                        }`}
                       >
                         <span>Confirmar</span>
                         <ArrowRight size={17} />
