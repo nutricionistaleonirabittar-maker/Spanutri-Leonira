@@ -200,7 +200,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <div className="max-w-xl">
-              <h2 className="text-4xl md:text-5xl mb-6">O que dizem sobre nós</h2>
+              <h2 className="text-[26px] min-[375px]:text-3xl sm:text-4xl mb-6 whitespace-nowrap">O que dizem sobre nós</h2>
               <p className="text-brand-ink/60">A verdadeira mudança acontece de dentro para fora. Veja como transformamos a vida de quem confia em nosso trabalho.</p>
             </div>
             <div className="flex gap-4 mb-4">

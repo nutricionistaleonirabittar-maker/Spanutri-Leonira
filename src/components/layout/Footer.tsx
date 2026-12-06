@@ -67,14 +67,14 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <p>© {currentYear} Spanutri Leonira Bittar. Todos os direitos reservados.</p>
             <p className="text-[11px] normal-case tracking-wide text-brand-bg/60">
-              Desenvolvido por{" "}
+              Desenvolvido com experiência interativa por{" "}
               <a
-                href="https://wa.me/5511954773446?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Spanutri%20Leonira%20Bittar%20e%20gostaria%20de%20saber%20como%20ter%20um%20site%20assim%20para%20o%20meu%20neg%C3%B3cio."
+                href="https://ideaphics.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold tracking-wider uppercase text-brand-secondary hover:text-white underline underline-offset-4 decoration-brand-secondary/50 transition-colors"
+                className="font-semibold tracking-wide text-brand-secondary hover:text-white underline underline-offset-4 decoration-brand-secondary/50 transition-colors"
               >
-                IDEAPHICS
+                Ideaphics
               </a>
             </p>
           </div>
