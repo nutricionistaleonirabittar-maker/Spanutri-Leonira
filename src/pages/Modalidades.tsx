@@ -686,7 +686,7 @@ export default function Modalidades() {
           type="button"
           onClick={handleOpenCounterModal}
           aria-label="Abrir resumo da seleção de modalidades"
-          className="fixed bottom-[78px] right-6 min-[540px]:bottom-6 min-[540px]:left-6 min-[540px]:right-auto md:bottom-8 md:left-8 z-40 max-w-[calc(100vw-3rem)] bg-white hover:bg-[#F7F3EB] text-brand-ink px-4 py-3 rounded-full shadow-lg hover:shadow-xl border border-[#83957a]/45 flex items-center gap-2.5 transition-all cursor-pointer font-sans"
+          className="fixed bottom-[136px] right-[20px] min-[540px]:bottom-6 min-[540px]:left-6 min-[540px]:right-auto md:bottom-8 md:left-8 z-40 max-w-[calc(100vw-3rem)] bg-white hover:bg-[#F7F3EB] text-brand-ink px-4 py-3 rounded-full shadow-lg hover:shadow-xl border border-[#83957a]/45 flex items-center gap-2.5 transition-all cursor-pointer font-sans"
         >
           <span className="w-6 h-6 rounded-full bg-[#83957a] text-white text-xs font-bold flex items-center justify-center shrink-0">
             {savedSelections.length}

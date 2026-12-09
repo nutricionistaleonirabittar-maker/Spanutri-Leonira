@@ -471,7 +471,7 @@ export default function PreAtendimentoFunil() {
           setIsOpen(true);
         }}
         aria-label="Abrir guia interativo Qual escolher?"
-        className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 bg-[#7c8e74] hover:bg-[#6a7b63] text-white px-5 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center gap-2.5 cursor-pointer border border-white/20 font-sans"
+        className="fixed bottom-[76px] right-[20px] z-40 bg-[#7c8e74] hover:bg-[#6a7b63] text-white px-5 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center gap-2.5 cursor-pointer border border-white/20 font-sans"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         whileHover={{ y: -3 }}
